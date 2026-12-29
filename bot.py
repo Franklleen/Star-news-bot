@@ -2,9 +2,12 @@ import html, json, os, re, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 TOKEN, CHANNEL = os.environ["BOT_TOKEN"], os.environ["CHANNEL"]
-FEEDS = ["https://www.tmz.com/rss.xml", "https://pagesix.com/feed/",
-         "https://variety.com/feed/", "https://www.hollywoodreporter.com/feed/"]
-
+FEEDS = ["https://feeds.bbci.co.uk/news/world/rss.xml",
+         "https://feeds.bbci.co.uk/sport/rss.xml",
+         "https://feeds.bbci.co.uk/news/business/rss.xml",
+         "https://feeds.bbci.co.uk/news/technology/rss.xml",
+         "https://www.tmz.com/rss.xml",
+         "https://variety.com/feed/"]
 def get(url, data=None):
     req = urllib.request.Request(url, data, {"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=40) as r:
